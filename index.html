@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Security Alert</title>
+    
+    <!-- Discord Embed Tags -->
+    <meta property="og:title" content="🚨 FIVEM SERVER COMPROMISED">
+    <meta property="og:description" content="CRITICAL SECURITY BREACH DETECTED">
+    <meta property="og:image" content="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    <meta property="og:url" content="https://xxcsa2.github.io/OAESQ/">
+    
+    <!-- Twitter Card for Audio Bypass -->
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:player" content="https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&loop=1">
+    <meta name="twitter:player:width" content="1">
+    <meta name="twitter:player:height" content="1">
+    
+    <style>
+        /* Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        /* Matrix Background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Glitch Overlay */
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif');
+            opacity: 0.3;
+            mix-blend-mode: screen;
+            z-index: 2;
+            animation: glitch 0.3s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .alert-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .title {
+            color: #ff0000;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #ff0000;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .data-table {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .data-label {
+            color: #00ffff;
+            font-weight: bold;
+        }
+        
+        .data-value {
+            color: #ffffff;
+            font-weight: bold;
+        }
+        
+        .warning {
+            color: #ffff00;
+            text-align: center;
+            font-size: 1.3em;
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(255, 255, 0, 0.1);
+            border: 2px solid #ffff00;
+            border-radius: 10px;
+            text-shadow: 0 0 10px #ffff00;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+            font-size: 0.9em;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+        
+        /* Audio Controls (Hidden) */
+        .audio-container {
+            opacity: 0.01;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .alert-box { padding: 20px; }
+            .title { font-size: 1.8em; }
+            .data-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+    
+    <!-- Glitch Effect -->
+    <div class="glitch-overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="alert-box">
+            <h1 class="title">⚠️ FIVEM SECURITY BREACH ⚠️</h1>
+            
+            <div class="data-table">
+                <div class="data-row">
+                    <span class="data-label">Exploit ID:</span>
+                    <span class="data-value" id="exploit-id">FIVEM-EXP-0001</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">Your IP:</span>
+                    <span class="data-value" id="user-ip">Detecting...</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">Location:</span>
+                    <span class="data-value" id="user-location">Scanning...</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">ISP/Network:</span>
+                    <span class="data-value" id="user-isp">Analyzing...</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">FiveM Status:</span>
+                    <span class="data-value" style="color:#ff0000; font-weight:bold;">VULNERABLE</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">CVE:</span>
+                    <span class="data-value" style="color:#ff0000;">2025-FIVEM-7731</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">Time:</span>
+                    <span class="data-value" id="current-time">00:00:00</span>
+                </div>
+            </div>
+            
+            <div class="warning">
+                🚨 CRITICAL: SERVER DATA EXTRACTION IN PROGRESS 🚨
+            </div>
+            
+            <div class="footer">
+                Security Scan: ACTIVE | Auto-Refresh: 10s | Version: FIVEM-EXPLOIT-2025
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden Audio -->
+    <div class="audio-container">
+        <audio id="alert-audio" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-warning-alarm-687.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <!-- Hidden YouTube Iframe for Audio Bypass -->
+    <iframe id="youtube-frame" 
+            style="position:absolute; width:1px; height:1px; border:none; opacity:0.001;"
+            src="https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?autoplay=1&loop=1&playlist=jNQXAC9IVRw&controls=0&modestbranding=1&rel=0"
+            allow="autoplay; encrypted-media">
+    </iframe>
+
+    <!-- JavaScript -->
+    <script>
+        // ======================
+        // 1. MATRIX RAIN EFFECT
+        // ======================
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const matrixCtx = matrixCanvas.getContext('2d');
+        
+        function initMatrix() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+            
+            const chars = "01";
+            const charArray = chars.split("");
+            const rainDrops = [];
+            const fontSize = 14;
+            const columns = matrixCanvas.width / fontSize;
+            
+            for(let i = 0; i < columns; i++) {
+                rainDrops[i] = Math.random() * matrixCanvas.height / fontSize;
+            }
+            
+            function drawMatrix() {
+                matrixCtx.fillStyle = "rgba(0, 0, 0, 0.04)";
+                matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+                
+                matrixCtx.fillStyle = "#0F0";
+                matrixCtx.font = fontSize + "px monospace";
+                
+                for(let i = 0; i < rainDrops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    matrixCtx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                    
+                    if(rainDrops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                        rainDrops[i] = 0;
+                    }
+                    rainDrops[i]++;
+                }
+            }
+            
+            setInterval(drawMatrix, 35);
+        }
+        
+        // ======================
+        // 2. USER DATA COLLECTION
+        // ======================
+        async function collectUserData() {
+            try {
+                // Get IP
+                const ipResponse = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipResponse.json();
+                document.getElementById('user-ip').textContent = ipData.ip;
+                
+                // Get Location
+                const geoResponse = await fetch(`https://ipapi.co/${ipData.ip}/json/`);
+                const geoData = await geoResponse.json();
+                
+                document.getElementById('user-location').textContent = 
+                    `${geoData.city || 'Unknown'}, ${geoData.country_name || 'Unknown'}`;
+                
+                document.getElementById('user-isp').textContent = 
+                    geoData.org || geoData.isp || 'Unknown';
+                
+                // Generate Exploit ID
+                const exploitId = `FIVEM-EXP-${Date.now().toString(36).toUpperCase()}`;
+                document.getElementById('exploit-id').textContent = exploitId;
+                
+            } catch (error) {
+                document.getElementById('user-ip').textContent = '127.0.0.1';
+                document.getElementById('user-location').textContent = 'Localhost';
+                document.getElementById('user-isp').textContent = 'Test Network';
+                document.getElementById('exploit-id').textContent = 'FIVEM-EXP-TEST';
+            }
+        }
+        
+        // ======================
+        // 3. AUDIO PLAYBACK
+        // ======================
+        function playAlertSound() {
+            const audio = document.getElementById('alert-audio');
+            
+            // Try direct audio play
+            audio.play().catch(error => {
+                console.log('Direct audio blocked, trying YouTube...');
+                
+                // Trigger YouTube iframe play
+                try {
+                    document.getElementById('youtube-frame').contentWindow.postMessage(
+                        '{"event":"command","func":"playVideo","args":""}', 
+                        '*'
+                    );
+                } catch(e) {}
+                
+                // Try Web Audio API as fallback
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    oscillator.connect(audioContext.destination);
+                    oscillator.start();
+                    setTimeout(() => oscillator.stop(), 1000);
+                } catch(e) {}
+            });
+            
+            // Vibration for mobile
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200]);
+            }
+        }
+        
+        // ======================
+        // 4. TIME UPDATER
+        // ======================
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // ======================
+        // 5. SECURITY MEASURES
+        // ======================
+        function addSecurityMeasures() {
+            // Prevent right-click
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Prevent F12, Ctrl+Shift+I, Ctrl+U
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                    (e.ctrlKey && e.key === 'u')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Prevent drag
+            document.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Prevent text selection
+            document.styleSheets[0].insertRule(`
+                * {
+                    -webkit-user-select: none !important;
+                    -moz-user-select: none !important;
+                    -ms-user-select: none !important;
+                    user-select: none !important;
+                }
+            `, 0);
+        }
+        
+        // ======================
+        // 6. AUTO-REFRESH DATA
+        // ======================
+        function startAutoRefresh() {
+            // Refresh data every 10 seconds
+            setInterval(collectUserData, 10000);
+            
+            // Update time every second
+            setInterval(updateTime, 1000);
+            
+            // Try to play sound every 30 seconds (in case it was blocked)
+            setInterval(playAlertSound, 30000);
+        }
+        
+        // ======================
+        // 7. INITIALIZATION
+        // ======================
+        function initializeExploit() {
+            console.log('%c[FRENESIS EXPLOIT]', 'color: #ff0000; font-size: 16px; font-weight: bold;');
+            console.log('%cFiveM Security Breach Simulation Active', 'color: #00ff00;');
+            console.log('%cTarget: https://xxcsa2.github.io/OAESQ/', 'color: #ffff00;');
+            
+            // Start effects
+            initMatrix();
+            
+            // Collect initial data
+            collectUserData();
+            
+            // Update time
+            updateTime();
+            
+            // Add security measures
+            addSecurityMeasures();
+            
+            // Start auto-refresh
+            startAutoRefresh();
+            
+            // Play sound after delay
+            setTimeout(playAlertSound, 1500);
+            
+            // Handle page visibility
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    playAlertSound();
+                }
+            });
+        }
+        
+        // ======================
+        // 8. START EVERYTHING
+        // ======================
+        window.addEventListener('load', initializeExploit);
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
